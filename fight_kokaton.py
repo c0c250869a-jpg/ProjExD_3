@@ -140,6 +140,7 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -149,6 +150,7 @@ def main():
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
+    score = Score()
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -173,6 +175,7 @@ def main():
         if bomb is not None:
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):#爆弾とビームが衝突したときの判定
+                    score.score += 1
                     beam = None#ビームがなくなる処理
                     bomb = None#ボムがなくなる処理
                     bird.change_img(6,screen)#画像を喜ぶ画像に変更を行う処理
@@ -185,9 +188,22 @@ def main():
             beam.update(screen)   
         if bomb is not None:
             bomb.update(screen)
+            score.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
+class Score:
+    def __init__(self):
+        self.fonto = pg.font.Font(None, 50) 
+        self.score = 0
+        self.img = self.fonto.render(f"score:{self.score}", 0,(0,0,255))
+        self.rct = self.img.get_rect()
+        self.rct.center =(100,HEIGHT - 50)
+    def update(self, screen: pg.Surface):
+        self.img = self.fonto.render(f"{self.score}", 0,(0,0,255))
+        screen.blit(self.img,self.rct)
+            
+
 
 
 if __name__ == "__main__":
