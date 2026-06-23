@@ -149,7 +149,6 @@ class Score:
     def update(self, screen: pg.Surface):
         self.img = self.fonto.render(f"{self.score}", 0,(0,0,255))
         screen.blit(self.img,self.rct)
-        pg.display.update()
 
 
 def main():
